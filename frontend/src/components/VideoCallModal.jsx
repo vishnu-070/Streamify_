@@ -319,7 +319,7 @@ const VideoCallModal = ({ authUser, token, channelId, callId, messageId, targetU
           user: {
             id: authUser._id,
             name: authUser.fullName,
-            image: getAvatarUrl(authUser.profilePic, authUser.fullName),
+            image: getAvatarUrl(authUser._id, authUser.avatarStyle),
           },
           token,
         });

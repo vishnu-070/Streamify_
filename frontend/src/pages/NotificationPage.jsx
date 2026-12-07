@@ -87,7 +87,7 @@ const NotificationPage = ({ onThemeChange, currentTheme }) => {
                         <div className="avatar">
                           <div className="w-12 rounded-full">
                             <img
-                              src={msg.sender.image || 'https://avatar.iran.liara.run/public'}
+                              src={getAvatarUrl(msg.sender.id, msg.sender.avatarStyle)}
                               alt={msg.sender.name || msg.sender.id}
                             />
                           </div>
@@ -135,7 +135,7 @@ const NotificationPage = ({ onThemeChange, currentTheme }) => {
                         <div className="avatar">
                           <div className="w-12 rounded-full">
                             <img
-                              src={getAvatarUrl(req.recipient?.profilePic, req.recipient?.fullName)}
+                              src={getAvatarUrl(req.recipient?._id, req.recipient?.avatarStyle)}
                               alt={req.recipient?.fullName}
                             />
                           </div>

@@ -11,7 +11,7 @@ const FriendCard = ({ friend }) => {
         <div className="flex items-center gap-3 mb-4">
           <div className="avatar">
             <div className="w-12 rounded-full ring-2 ring-primary/20">
-              <img src={getAvatarUrl(friend.profilePic, friend.fullName)} alt={friend.fullName} />
+              <img src={getAvatarUrl(friend._id, friend.avatarStyle)} alt={friend.fullName} />
             </div>
           </div>
           <h3 className="font-bold text-base text-base-content">{friend.fullName}</h3>

@@ -52,7 +52,7 @@ const Sidebar = () => {
           <div className="flex items-center gap-3">
             <div className="avatar">
               <div className="w-10 rounded-full">
-                <img src={getAvatarUrl(authUser.profilePic, authUser.fullName)} alt={authUser.fullName} />
+                <img src={getAvatarUrl(authUser._id, authUser.avatarStyle)} alt={authUser.fullName} />
               </div>
             </div>
             <div className="flex-1 overflow-hidden text-left">

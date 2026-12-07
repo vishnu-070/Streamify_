@@ -95,7 +95,7 @@ const Navbar = ({ onThemeChange, currentTheme }) => {
                       <div key={req._id} className="flex items-center gap-3">
                         <div className="avatar">
                           <div className="w-10 rounded-full">
-                            <img src={getAvatarUrl(req.sender?.profilePic, req.sender?.fullName)} alt={req.sender?.fullName} />
+                            <img src={getAvatarUrl(req.sender?._id, req.sender?.avatarStyle)} alt={req.sender?.fullName} />
                           </div>
                         </div>
                         <div className="flex-1 min-w-0 text-left">
@@ -165,7 +165,7 @@ const Navbar = ({ onThemeChange, currentTheme }) => {
           {authUser && (
             <div className="avatar">
               <div className="w-9 rounded-full ring ring-primary ring-offset-base-100 ring-offset-1">
-                <img src={getAvatarUrl(authUser.profilePic, authUser.fullName)} alt={authUser.fullName} />
+                <img src={getAvatarUrl(authUser._id, authUser.avatarStyle)} alt={authUser.fullName} />
               </div>
             </div>
           )}

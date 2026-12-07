@@ -38,7 +38,7 @@ const UserCard = ({ user, hasRequested }) => {
         <div className="flex items-start gap-4">
           <div className="avatar">
             <div className="w-14 h-14 rounded-full ring-2 ring-primary/20 overflow-hidden shadow-sm">
-              <img src={getAvatarUrl(user.profilePic, user.fullName)} alt={user.fullName} className="object-cover" />
+              <img src={getAvatarUrl(user._id, user.avatarStyle)} alt={user.fullName} className="object-cover" />
             </div>
           </div>
           <div className="flex-1 min-w-0 text-left">

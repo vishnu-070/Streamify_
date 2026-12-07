@@ -1,6 +1,7 @@
 import { upsertStreamUSer } from "../lib/stream.js";
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
+import { getAvatarUrl } from "../lib/avatars.js";
 
 export async function signup(req,res){
     try{
@@ -25,19 +26,18 @@ export async function signup(req,res){
             return res.status(400).json({Message:"User with this email already exists"});
         }
 
-        const idx=Math.floor(Math.random()*100)+1;
-        const randomAvatar= `https://avatar.iran.liara.run/public/${idx}.png`;
-
         const newUser=await User.create({
             email,
             password,
-            fullName,
-            profilePic:randomAvatar
+            fullName
         })
+        newUser.profilePic=getAvatarUrl(newUser._id.toString(),newUser.avatarStyle);
+        await newUser.save();
         try{
             await upsertStreamUSer({
             id:newUser._id.toString(),
             name: newUser.fullName,
+            avatarStyle:newUser.avatarStyle,
             image: newUser.profilePic || " "
         })
         }
@@ -120,9 +120,9 @@ export function logout(req,res){
 export async function onboard(req,res){
     try{
         const userId=req.user._id;
-        const {fullName,bio,nativeLanguage,LearningLanguage,Location}=req.body;
+        const {fullName,bio,nativeLanguage,LearningLanguage,Location,avatarStyle}=req.body;
         
-        if(!fullName || !bio || !nativeLanguage || !LearningLanguage || !Location){
+        if(!fullName || !bio || !nativeLanguage || !LearningLanguage || !Location || !avatarStyle){
             return res.status(400).json({
                 message:"All fields are required for onboarding",
                 missingFields: [
@@ -130,12 +130,17 @@ export async function onboard(req,res){
                 !bio && "bio",
                 !nativeLanguage && "nativeLanguage",
                 !LearningLanguage && "LearningLanguage",
-                !Location && "Location"
+                !Location && "Location",
+                !avatarStyle && "avatarStyle"
                 ]
             })
         }
+        if(!["male","female"].includes(avatarStyle)){
+            return res.status(400).json({message:"Avatar style must be male or female"});
+        }
         const updatedUser=await User.findByIdAndUpdate(userId,{
             ...req.body,
+            profilePic:getAvatarUrl(userId.toString(),avatarStyle),
             isOnboarded:true
         },{new:true});
 
@@ -147,6 +152,7 @@ export async function onboard(req,res){
             await upsertStreamUSer({
             id:updatedUser._id.toString(),
             name:updatedUser.fullName,
+            avatarStyle:updatedUser.avatarStyle,
             image:updatedUser.profilePic || " "
         })
         res.status(200).json({message:"Onboarding completed successfully",user:updatedUser});

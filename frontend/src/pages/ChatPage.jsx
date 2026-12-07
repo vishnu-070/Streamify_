@@ -159,7 +159,7 @@ const ChatPage = ({ onThemeChange, currentTheme }) => {
     const members = Object.values(channel?.state?.members || {});
     const otherMember = members.find(m => m.user?.id !== streamClient.userID);
     const displayName = otherMember?.user?.name || otherMember?.user?.id || 'Conversation';
-    const displayImage = otherMember?.user?.image || 'https://avatar.iran.liara.run/public';
+    const displayImage = getAvatarUrl(otherMember?.user?.id, otherMember?.user?.avatarStyle);
 
     return (
       <div className="flex items-center justify-between px-4 py-3 bg-base-200 border-b border-base-300 h-16 shrink-0 w-full z-10">
@@ -424,7 +424,7 @@ const ChatPage = ({ onThemeChange, currentTheme }) => {
           {authUser && (
             <div className="avatar">
               <div className="w-8 rounded-full ring ring-primary ring-offset-base-100 ring-offset-1">
-                <img src={getAvatarUrl(authUser.profilePic, authUser.fullName)} alt={authUser.fullName} />
+                <img src={getAvatarUrl(authUser._id, authUser.avatarStyle)} alt={authUser.fullName} />
               </div>
             </div>
           )}

@@ -58,7 +58,8 @@ const App = () => {
           {
             id: authUser._id,
             name: authUser.fullName,
-            image: getAvatarUrl(authUser.profilePic, authUser.fullName),
+            avatarStyle: authUser.avatarStyle,
+            image: getAvatarUrl(authUser._id, authUser.avatarStyle),
           },
           tokenData.token
         );
@@ -97,7 +98,7 @@ const App = () => {
               callId: invite.callId,
               messageId: event.message.id,
               senderName: event.message.user.name || event.message.user.id,
-              senderAvatar: event.message.user.image,
+              senderAvatar: getAvatarUrl(event.message.user.id, event.message.user.avatarStyle),
               userId: event.message.user.id,
             });
           } else {
@@ -189,7 +190,7 @@ const App = () => {
           <div className="flex items-center gap-3">
             <div className="avatar ring-2 ring-primary ring-offset-2 rounded-full relative">
               <div className="w-12 rounded-full">
-                <img src={incomingCall.senderAvatar || 'https://avatar.iran.liara.run/public'} alt={incomingCall.senderName} />
+                <img src={incomingCall.senderAvatar} alt={incomingCall.senderName} />
               </div>
               <span className="absolute bottom-0 right-0 block h-3 w-3 rounded-full bg-success ring-2 ring-base-100 animate-ping" />
             </div>

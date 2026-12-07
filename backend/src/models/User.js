@@ -24,6 +24,11 @@ const userSchema= new mongoose.Schema({
         type:String,
         default:""
     },
+    avatarStyle:{
+        type:String,
+        enum:["male","female"],
+        default:"male"
+    },
     nativeLanguage:{
         type:String,
         default:""

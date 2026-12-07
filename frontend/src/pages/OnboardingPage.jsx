@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ShipWheelIcon, CameraIcon, LoaderIcon } from 'lucide-react';
 import { axiosInstance } from '../lib/axios';
+import { getAvatarUrl } from '../lib/avatars';
 import toast from 'react-hot-toast';
 import { useAuth } from '../hooks/useAuth';
 
@@ -25,6 +26,7 @@ const OnboardingPage = () => {
     LearningLanguage: '',
     Location: '',
     profilePic: authUser?.profilePic || '',
+    avatarStyle: authUser?.avatarStyle || 'male',
   });
 
   const { mutate: onboard, isPending } = useMutation({
@@ -70,13 +72,29 @@ const OnboardingPage = () => {
             <div className="flex items-center gap-4">
               <div className="avatar">
                 <div className="w-20 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
-                  <img src={form.profilePic || authUser?.profilePic} alt="Profile" />
+                  <img src={getAvatarUrl(authUser?._id, form.avatarStyle)} alt="Profile" />
                 </div>
               </div>
               <div>
                 <p className="font-medium text-sm">Profile Photo</p>
                 <p className="text-xs text-base-content/50">Auto-assigned — you can update it later</p>
               </div>
+            </div>
+
+            {/* Avatar style */}
+            <div className="form-control">
+              <label className="label pb-1">
+                <span className="label-text text-sm font-medium">Avatar style</span>
+              </label>
+              <select
+                className="select select-bordered bg-base-100 w-full"
+                value={form.avatarStyle}
+                onChange={(e) => setForm((f) => ({ ...f, avatarStyle: e.target.value }))}
+                required
+              >
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+              </select>
             </div>
 
             {/* Full Name */}
@@ -173,7 +191,7 @@ const OnboardingPage = () => {
                   Saving profile...
                 </>
               ) : (
-                'Complete Profile & Get Started 🚀'
+                'Complete Profile & Get Started'
               )}
             </button>
           </form>
